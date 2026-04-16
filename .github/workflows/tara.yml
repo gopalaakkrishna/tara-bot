@@ -1,0 +1,25 @@
+name: Tara Autonomous Engine
+
+on:
+  schedule:
+    # This cron syntax runs the script every 15 minutes.
+    - cron: '*/15 * * * *'
+  workflow_dispatch: # Allows you to manually click a button to run it to test it
+
+jobs:
+  run-tara:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18' # Node 18 has native fetch
+
+      - name: Wake up Tara
+        env:
+          # This securely pulls your Discord Webhook from GitHub Secrets
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: node tara.js
